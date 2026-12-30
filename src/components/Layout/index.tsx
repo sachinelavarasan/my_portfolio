@@ -1,19 +1,28 @@
-import{ ReactNode } from "react";
+import { ReactNode } from "react";
 
 import { Header, Footer } from "..";
-import { Container, SkipLink } from "./elements";
+import { CommandPalette } from "../CommandPalette";
+import { NeedleField } from "../NeedleField";
+import { Wire } from "../Wire";
+import { Canvas, Page, SkipLink } from "./elements";
 
 interface LayoutProps {
   children: ReactNode;
+  hasBlog: boolean;
 }
 
-export const Layout = ({ children }: LayoutProps) => {
+export const Layout = ({ children, hasBlog }: LayoutProps) => {
   return (
-      <Container>
+      <Page>
+        <NeedleField />
         <SkipLink href="#main-content">Skip to content</SkipLink>
-        <Header />
-        <main id="main-content" tabIndex={-1}>{children}</main>
+        <Header hasBlog={hasBlog} />
+        <Canvas id="main-content" tabIndex={-1}>
+          <Wire />
+          {children}
+        </Canvas>
         <Footer />
-      </Container>
+        <CommandPalette hasBlog={hasBlog} />
+      </Page>
   );
 };

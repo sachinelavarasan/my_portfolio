@@ -13,7 +13,7 @@ export const NotesShell = ({ children }: { children: ReactNode }) => (
       <TopInner>
         <BackLink href="/">
           <ArrowLeft size={18} aria-hidden="true" />
-          Elavarasan.dev
+          ~/elavarasan
         </BackLink>
         <ThemeToggle />
       </TopInner>

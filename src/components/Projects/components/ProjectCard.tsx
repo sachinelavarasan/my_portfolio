@@ -10,6 +10,7 @@ import {
   Badge,
   CardContent,
   Description,
+  FeaturedLabel,
   Heading,
   ImageWrapper,
   ProjectCardContainer,
@@ -38,22 +39,24 @@ export const ProjectCard = ({ project }: { project: Project }) => {
 
   return (
     <ProjectCardContainer>
-      <ImageWrapper>
+      <ImageWrapper $cover={project.cover}>
         {project.badge && (
           <Badge>
-            <FaGooglePlay aria-hidden="true" />
+            {project.playStore && <FaGooglePlay aria-hidden="true" />}
             {project.badge}
           </Badge>
         )}
         <SafeImage
-          src={project.image}
-          alt={`${project.title} app screenshot`}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 340px"
+          src={project.cover.src}
+          alt={`Screenshots of ${project.title.split(" – ")[0]}`}
+          width={project.cover.width}
+          height={project.cover.height}
+          sizes={project.cover.kind === "phones" || project.cover.kind === "phone" ? "340px" : "(max-width: 640px) 100vw, 600px"}
         />
       </ImageWrapper>
 
       <CardContent>
+        {project.featured && <FeaturedLabel>Featured project</FeaturedLabel>}
         <Heading>{project.title}</Heading>
 
         <Description

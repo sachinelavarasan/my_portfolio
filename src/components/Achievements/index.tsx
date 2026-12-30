@@ -1,10 +1,12 @@
 import { CalendarCheck, Medal, Trophy } from "lucide-react";
 import {
+  Node,
+  NodeBar,
   Section,
-  SectionDivider,
   SectionTitle,
 } from "../../styles/GlobalComponents";
 import { achievements, stats } from "../../constants/constants";
+import { CountUp } from "./CountUp";
 import { Certifications } from "../Certifications";
 import {
   AchievementCard,
@@ -29,12 +31,13 @@ const ICONS = {
 export const Achievements = () => {
   return (
     <Section id="achievements">
-      <SectionDivider />
-      <SectionTitle $main>Achievements</SectionTitle>
+      <Node data-node data-port="0.65" $width="88%" $left="12%">
+      <NodeBar>Bititude awards</NodeBar>
+      <SectionTitle>Achievements</SectionTitle>
       <StatsStrip>
         {stats.map((stat) => (
           <StatCard key={stat.id}>
-            <StatNumber>{stat.number}</StatNumber>
+            <StatNumber><CountUp value={stat.number} /></StatNumber>
             <StatLabel>{stat.label}</StatLabel>
           </StatCard>
         ))}
@@ -57,6 +60,7 @@ export const Achievements = () => {
           );
         })}
       </AchievementsGrid>
+      </Node>
 
       <Certifications />
     </Section>

@@ -3,7 +3,7 @@
 import styled, { keyframes } from "styled-components";
 import { alpha } from "../../styles/colors";
 import { Theme } from "../../types";
-import { cardStyle, OutlineButton } from "../../styles/GlobalComponents";
+import { cell, cellGrid, linkCell, OutlineButton } from "../../styles/GlobalComponents";
 
 // Contribution levels: empty cell, then the accent at increasing strength (no other hues).
 // --accent-text is the accent itself on dark and a deeper shade on white, so pale levels stay visible.
@@ -22,15 +22,9 @@ const shimmerAnim = keyframes`
 
 
 export const GraphWrapper = styled.div<{ theme: Theme }>`
-  ${cardStyle};
-  width: 100%;
-  margin-bottom: 40px;
-  padding: 20px 24px 16px;
-
-  @media ${(p) => p.theme.breakpoints.sm} {
-    margin-bottom: 32px;
-    padding: 16px 12px 12px;
-  }
+  padding: 26px var(--pad) 24px;
+  border-top: 1px solid ${(p) => p.theme.colors.border};
+  border-bottom: 1px solid ${(p) => p.theme.colors.border};
 `;
 
 export const GraphHeader = styled.div`
@@ -99,7 +93,7 @@ export const GraphLegend = styled.div<{ theme: Theme }>`
 
 export const GraphSkeleton = styled.div`
   height: 150px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: linear-gradient(
     90deg,
     ${alpha("var(--heading)", 4)} 25%,
@@ -112,36 +106,33 @@ export const GraphSkeleton = styled.div`
 
 
 export const ReposGrid = styled.div<{ theme: Theme }>`
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  width: 100%;
-  margin-bottom: 32px;
+  ${cellGrid};
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 
   @media ${(p) => p.theme.breakpoints.lg} {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   @media ${(p) => p.theme.breakpoints.sm} {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
 export const RepoCard = styled.a<{ theme: Theme }>`
-  ${cardStyle};
+  ${linkCell};
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 18px 20px 16px;
+  gap: 10px;
+  padding: 26px 28px 24px;
 
   @media ${(p) => p.theme.breakpoints.sm} {
-    padding: 16px;
+    padding: 20px var(--pad);
   }
 `;
 
 export const RepoName = styled.span<{ theme: Theme }>`
-  font-size: 15px;
-  font-weight: 600;
+  font-family: ${(p) => p.theme.fonts.mono};
+  font-size: 14.5px;
+  font-weight: 500;
   color: ${(p) => p.theme.colors.primary1};
   word-break: break-word;
   line-height: 1.3;
@@ -185,8 +176,8 @@ export const RepoLanguageDot = styled.span<{ $color: string }>`
 
 
 export const SkeletonCard = styled.div`
-  height: 120px;
-  border-radius: 16px;
+  ${cell};
+  height: 148px;
   background: linear-gradient(
     90deg,
     ${alpha("var(--heading)", 4)} 25%,
@@ -198,20 +189,13 @@ export const SkeletonCard = styled.div`
 `;
 
 
-export const GHCta = styled(OutlineButton)`
-  align-self: center;
+export const CtaRow = styled.div`
+  padding: 24px var(--pad) 28px;
+  border-top: 1px solid ${(p) => p.theme.colors.border};
+`;
 
+export const GHCta = styled(OutlineButton)`
   @media (max-width: 480px) {
     width: 100%;
   }
-`;
-
-export const SectionSubLabel = styled.h3<{ theme: Theme }>`
-  font-size: 14px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: ${(p) => p.theme.colors.accentText};
-  margin: 0 0 14px;
-  align-self: flex-start;
 `;

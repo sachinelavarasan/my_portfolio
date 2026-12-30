@@ -8,7 +8,12 @@ Personal portfolio of **Elavarasan Murugesan**, Senior Full Stack Developer buil
 
 ## Features
 
-- **Sections:** Hero, About, Experience timeline, Projects (with a featured project), GitHub activity, Tech Stack, Achievements & Certifications, Contact
+- **Sections:** Hero, About, Experience timeline, Projects (with a featured project), GitHub activity, API Playground, Tech Stack, Achievements & Certifications, Contact
+- **API playground** — send real requests to the site's own REST API, including a live `429` from the rate limiter
+- **Command palette** — press `⌘K` / `Ctrl+K` (or the header button) to jump around, or open the built-in terminal
+- **System-diagram layout** — sections are nodes on an open canvas; a request travels down the wire as you scroll and switches each one on, with a clickable minimap on wide screens
+- **Shape-changing hero** — the headline and the frame around the photo switch between API, web, mobile and desktop; the wording is in `profile.builds`
+- **Needle field** — the background is a field of compass needles that point at the travelling request and swirl around the mouse; it only draws when something moves
 - **Light and dark themes** — follows the system setting by default; the navbar toggle remembers your choice
 - **Live GitHub data** — contribution graph and latest repositories, fetched in the browser
 - **Navbar that tracks your position** — highlights the section you're reading
@@ -21,7 +26,7 @@ Personal portfolio of **Elavarasan Murugesan**, Senior Full Stack Developer buil
 - [Next.js 16](https://nextjs.org/) (App Router, statically prerendered)
 - [React 19](https://react.dev/) and TypeScript 6
 - [styled-components](https://styled-components.com/) with CSS variables for theming
-- `next/font` (Space Grotesk, Inter, JetBrains Mono) and `next/image`
+- `next/font` (Geist, Geist Mono) and `next/image`
 - [Lucide](https://lucide.dev/) and [React Icons](https://react-icons.github.io/react-icons/)
 - Deployed on [Netlify](https://www.netlify.com/)
 
@@ -42,6 +47,29 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Create a production build            |
 | `npm run start` | Serve the production build locally   |
 
+### Analytics and search (optional)
+
+Set these in Netlify and redeploy. Without them, nothing is loaded.
+
+| Variable                   | What it is                                                     |
+| -------------------------- | -------------------------------------------------------------- |
+| `NEXT_PUBLIC_GA_ID`        | Google Analytics 4 measurement ID (`G-…`)                      |
+| `GOOGLE_SITE_VERIFICATION` | Code from Search Console's "HTML tag" verification method      |
+
+`/sitemap.xml` and `/robots.txt` are generated, and new blog posts are added to the sitemap by themselves. The site address is in [`src/lib/site.ts`](src/lib/site.ts).
+
+## API
+
+Routes live in [`src/app/api/v1/`](src/app/api/v1) and read from `constants.ts`. Limit: 10 requests per 30 seconds.
+
+| Route                          | Returns                                   |
+| ------------------------------ | ----------------------------------------- |
+| `GET /api/v1/profile`          | Name, role, links                         |
+| `GET /api/v1/experience`       | Work history                              |
+| `GET /api/v1/projects`         | All projects; filter with `?tag=nestjs`   |
+| `GET /api/v1/projects/:id`     | One project, or `404`                     |
+| `GET /api/v1/skills`           | Tech stack by category                    |
+
 ## Editing the content
 
 Most content lives in one file, so updating the site rarely means touching components.
@@ -49,27 +77,45 @@ Most content lives in one file, so updating the site rarely means touching compo
 | What to change                                                       | Where                                                            |
 | -------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | Projects, experience, tech stack, achievements, stats, certifications | [`src/constants/constants.ts`](src/constants/constants.ts)       |
-| Hero text, buttons and resume link                                   | [`src/components/Home/index.tsx`](src/components/Home/index.tsx) |
-| About text                                                           | [`src/components/About/index.tsx`](src/components/About/index.tsx) |
-| Contact text and links                                               | [`src/components/Contact/index.tsx`](src/components/Contact/index.tsx) |
-| Navbar links                                                         | [`src/components/Header/index.tsx`](src/components/Header/index.tsx) |
+| Name, headline, tagline, about text, email, resume and social links, hero highlights, navbar links | [`src/constants/constants.ts`](src/constants/constants.ts) |
+| Hero buttons                                                         | [`src/components/Home/index.tsx`](src/components/Home/index.tsx) |
+| Contact text                                                         | [`src/components/Contact/index.tsx`](src/components/Contact/index.tsx) |
+| Playground endpoints                                                 | [`src/components/ApiPlayground/endpoints.ts`](src/components/ApiPlayground/endpoints.ts) |
+| Terminal commands                                                    | [`src/components/CommandPalette/commands.ts`](src/components/CommandPalette/commands.ts) |
 | Theme colours (dark and light)                                       | [`src/styles/colors.ts`](src/styles/colors.ts)                   |
 | Fonts                                                                | [`src/app/layout.tsx`](src/app/layout.tsx)                       |
 | Page title, description, social preview                              | `metadata` in [`src/app/layout.tsx`](src/app/layout.tsx)         |
 | Images (profile photo, project screenshots, skill icons, OG image)    | [`public/`](public)                                              |
 
-**Adding a project:** add an entry to `projects` in `constants.ts` with a screenshot in `public/projectImage/`. Set `featured: true` (and an optional `summary`) to show it as the large card at the top.
+**Adding a project:** add an entry to `projects` in `constants.ts` with a `cover`: a framed screenshot with a transparent background in `public/projectImage/covers/`, its size, and two gradient colours. `featured: true` adds the "Featured project" label.
+
+**Writing a blog post:** add a Markdown file to `content/blog/`. The file name is its address, so `my-post.md` becomes `/blog/my-post`. Start it with:
+
+```
+---
+title: My post
+description: One or two sentences for the list and search results.
+date: 2026-12-30
+tags: API, NestJS
+draft: true
+---
+```
+
+Drafts only show in `npm run dev`. Remove the `draft` line to publish. The Blog section and menu link appear with the first published post.
 
 **Adding a skill:** add `{ name, image }` to the right group in `skillGroups`. For a single-colour logo, add `tone: "dark"` or `tone: "light"` so it stays visible in both themes.
+
+**Adding a section:** wrap its content in `Node` with `data-node`, and set `data-port` (0 to 1) to choose where the wire passes through it. `$width` and `$left` place it on the canvas. [`Wire`](src/components/Wire/index.tsx) finds the nodes and draws the rest.
 
 ## Project structure
 
 ```
 src/
-├── app/            # layout (fonts, metadata, theme script), page, manifest
-├── components/     # one folder per section (Home, About, Projects, …)
+├── app/            # layout (fonts, metadata, theme script), page, manifest, api/v1
+├── components/     # one folder per section (Home, Projects, …)
 ├── constants/      # all site content
-├── styles/         # colour tokens, global styles, shared card and button styles
+├── lib/            # API helpers, theme switching, motion
+├── styles/         # colour tokens, global styles, shared cell, title and button styles
 ├── themes/         # styled-components theme (points at the CSS variables)
 └── types/          # TypeScript types for the content
 ```

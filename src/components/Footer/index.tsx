@@ -10,11 +10,12 @@ import {
   SocialContainer,
   SocialIcon,
 } from "./FooterStyles";
+import { profile } from "../../constants/constants";
 
 const SOCIALS = [
-  { href: "https://github.com/sachinelavarasan", label: "GitHub", Icon: AiFillGithub },
-  { href: "https://www.linkedin.com/in/elavarasan-murugesan", label: "LinkedIn", Icon: AiFillLinkedin },
-  { href: "https://dev.to/sachinelavarasan", label: "dev.to", Icon: SiDevdotto },
+  { href: profile.socials.github, label: "GitHub", Icon: AiFillGithub },
+  { href: profile.socials.linkedin, label: "LinkedIn", Icon: AiFillLinkedin },
+  { href: profile.socials.devto, label: "dev.to", Icon: SiDevdotto },
 ];
 
 export const Footer = () => {

@@ -3,41 +3,39 @@
 import Link from "next/link";
 import styled from "styled-components";
 import { alpha } from "../../styles/colors";
-import { cardStyle } from "../../styles/GlobalComponents";
+import { cell, linkCell } from "../../styles/GlobalComponents";
 
 /* ---------- Shell ---------- */
 
 export const TopBar = styled.header`
   position: sticky;
-  top: 0;
+  top: 12px;
   z-index: 100;
-  background: ${({ theme }) => alpha(theme.colors.background1, 90)};
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
+  width: min(860px, 100% - 28px);
+  margin: 12px auto 0;
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: var(--radius);
+  background: ${({ theme }) => alpha(theme.colors.background1, 86)};
+  backdrop-filter: blur(14px) saturate(1.4);
 `;
 
 export const TopInner = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 860px;
-  height: 60px;
-  margin: 0 auto;
-  padding: 0 24px;
-
-  @media ${({ theme }) => theme.breakpoints.sm} {
-    padding: 0 16px;
-  }
+  height: 56px;
+  padding: 0 8px 0 16px;
 `;
 
 export const BackLink = styled(Link)`
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  font-family: ${({ theme }) => theme.fonts.mono};
   font-size: 15px;
   font-weight: 500;
   color: ${({ theme }) => theme.colors.text};
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 
   &:hover {
     color: ${({ theme }) => theme.colors.accentText};
@@ -57,18 +55,18 @@ export const Main = styled.main<{ $wide?: boolean }>`
 /* ---------- Page header ---------- */
 
 export const Divider = styled.div`
-  width: 48px;
-  height: 4px;
-  border-radius: 10px;
-  background: ${({ theme }) => theme.colors.accent1};
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: ${({ theme }) => theme.colors.accentText};
 `;
 
 export const PageTitle = styled.h1`
   margin: 16px 0 8px;
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
   color: ${({ theme }) => theme.colors.primary1};
 
   @media ${({ theme }) => theme.breakpoints.sm} {
@@ -99,7 +97,8 @@ export const CardList = styled.ul`
 `;
 
 export const NoteCard = styled(Link)`
-  ${cardStyle};
+  ${linkCell};
+  border-radius: var(--radius);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -117,7 +116,7 @@ export const NoteCard = styled(Link)`
 export const NoteTitle = styled.h2`
   margin: 0;
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
   color: ${({ theme }) => theme.colors.primary1};
 `;
@@ -155,9 +154,9 @@ export const Meta = styled.p`
 export const Callout = styled.aside`
   margin: 0 0 32px;
   padding: 14px 18px;
-  border-radius: 12px;
-  border: 1px solid ${({ theme }) => alpha(theme.colors.accent1, 30)};
-  background: ${({ theme }) => alpha(theme.colors.accent1, 8)};
+  border-radius: var(--radius-sm);
+  border: 1px solid ${({ theme }) => alpha(theme.colors.accentText, 30)};
+  background: ${({ theme }) => alpha(theme.colors.accentText, 8)};
   font-size: 15px;
   line-height: 1.6;
   color: ${({ theme }) => theme.colors.primary1};
@@ -169,21 +168,16 @@ export const Callout = styled.aside`
 `;
 
 export const Toc = styled.nav`
-  ${cardStyle};
+  ${cell};
+  border-radius: var(--radius);
   margin: 0 0 40px;
   padding: 18px 22px;
 
-  &:hover {
-    transform: none;
-    box-shadow: none;
-  }
-
   h2 {
     margin: 0 0 10px;
-    font-size: 14px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font-family: ${({ theme }) => theme.fonts.mono};
+    font-size: 13px;
+    font-weight: 500;
     color: ${({ theme }) => theme.colors.accentText};
   }
   ol {
@@ -220,7 +214,7 @@ export const Prose = styled.article`
     margin: 0 0 16px;
     padding-bottom: 8px;
     font-size: 26px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.25;
     color: ${({ theme }) => theme.colors.primary1};
     border-bottom: 1px solid ${({ theme }) => theme.colors.border};
@@ -228,7 +222,7 @@ export const Prose = styled.article`
   h3 {
     margin: 28px 0 10px;
     font-size: 19px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.3;
     color: ${({ theme }) => theme.colors.primary1};
   }
@@ -257,8 +251,8 @@ export const Prose = styled.article`
     font-family: ${({ theme }) => theme.fonts.mono};
     font-size: 0.88em;
     padding: 1px 6px;
-    border-radius: 6px;
-    background: ${({ theme }) => alpha(theme.colors.accent1, 12)};
+    border-radius: var(--radius-xs);
+    background: ${({ theme }) => alpha(theme.colors.accentText, 12)};
     color: ${({ theme }) => theme.colors.primary1};
   }
   a {
@@ -271,7 +265,7 @@ export const Prose = styled.article`
     overflow-x: auto;
     margin: 0 0 20px;
     border: 1px solid ${({ theme }) => theme.colors.cardBorder};
-    border-radius: 12px;
+    border-radius: var(--radius-sm);
   }
   table {
     width: 100%;

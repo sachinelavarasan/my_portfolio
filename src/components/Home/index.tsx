@@ -1,44 +1,85 @@
-import Image from "next/image";
-import { FiDownload } from "react-icons/fi";
+import { FiArrowUpRight, FiDownload } from "react-icons/fi";
 
-import { HomeContainer, HeroButtons, Greeting, Name, Tagline, Photo } from "./elements";
-import profilePhoto from "../../../public/profile-photo.png";
-import { OutlineButton, PrimaryButton, Section } from "../../styles/GlobalComponents";
+import {
+  AboutText,
+  Facts,
+  HeroButtons,
+  StatCell,
+  Stats,
+  Tagline,
+  Visitor,
+} from "./elements";
+import { HeroStage } from "./HeroStage";
+import { TerminalTile } from "./TerminalTile";
+import { heroHighlights, profile } from "../../constants/constants";
+import {
+  Node,
+  NodeBar,
+  OutlineButton,
+  PrimaryButton,
+  Section,
+  SectionTitle,
+} from "../../styles/GlobalComponents";
 
 export const Home = () => {
   return (
-    <Section>
-      <HomeContainer>
-        <div className="left">
-          <Greeting>Hello 👋, I&apos;m</Greeting>
-          <Name>Elavarasan Murugesan</Name>
-          <Tagline>Senior Full-Stack Engineer scaling SaaS products with NestJS and React Native</Tagline>
+    <>
+      <Visitor data-node data-port="0.5">
+        You <span>GET /</span>
+      </Visitor>
 
-          <HeroButtons>
-            <PrimaryButton href="#projects">View Projects</PrimaryButton>
-            <OutlineButton href="#contact">Contact</OutlineButton>
-            <OutlineButton
-              href="https://drive.google.com/uc?export=download&id=1Qat_-fr42dCo4vnTJgn5nuINmB6iOwy6"
-              download
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FiDownload aria-hidden="true" />
-              Download Resume
-            </OutlineButton>
-          </HeroButtons>
-        </div>
-        <Photo>
-          <Image
-            src={profilePhoto}
-            alt="Photo of Elavarasan Murugesan"
-            width={260}
-            height={260}
-            sizes="(max-width: 640px) 160px, (max-width: 768px) 210px, 260px"
-            priority
-          />
-        </Photo>
-      </HomeContainer>
-    </Section>
+      <HeroStage terminal={<TerminalTile />}>
+        <Tagline>{profile.tagline}</Tagline>
+
+        <HeroButtons>
+          <PrimaryButton href="#projects">View projects</PrimaryButton>
+          <OutlineButton href={profile.resume} download target="_blank" rel="noopener noreferrer">
+            <FiDownload aria-hidden="true" />
+            Resume
+          </OutlineButton>
+          <OutlineButton href="#contact">Contact</OutlineButton>
+        </HeroButtons>
+      </HeroStage>
+
+      <Stats data-node data-port="0.5">
+        {heroHighlights.map(({ value, label, href }) => (
+          <StatCell
+            key={label}
+            data-stop
+            {...(href && { as: "a", href, target: "_blank", rel: "noopener noreferrer" })}
+          >
+            <strong>
+              {value}
+              {href && <FiArrowUpRight aria-hidden="true" />}
+            </strong>
+            <span>{label}</span>
+          </StatCell>
+        ))}
+      </Stats>
+
+      <Section id="about">
+        <Node data-node data-port="0.6" $width="74%" $left="26%">
+          <NodeBar>GET /profile</NodeBar>
+          <SectionTitle>About</SectionTitle>
+          <AboutText>{profile.about}</AboutText>
+          <Facts $columns={4}>
+            {profile.builds.map(({ label, value }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </Facts>
+          <Facts $columns={3}>
+            {profile.facts.map(({ label, value }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </Facts>
+        </Node>
+      </Section>
+    </>
   );
 };
