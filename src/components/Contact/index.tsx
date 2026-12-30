@@ -1,22 +1,25 @@
 import { AiFillGithub, AiFillLinkedin, AiOutlineMail } from "react-icons/ai";
 import {
+  NodeBar,
   OutlineButton,
   PrimaryButton,
   Section,
-  SectionDivider,
   SectionTitle,
 } from "../../styles/GlobalComponents";
 import {
   ContactButtons,
+  ContactNode,
   ContactTagline,
   ContactWrapper,
 } from "./elements";
+import { profile } from "../../constants/constants";
 
 export const Contact = () => {
   return (
     <Section id="contact">
-      <SectionDivider />
-      <SectionTitle $main>Let&apos;s Work Together</SectionTitle>
+      <ContactNode data-node data-port="0.5" $width="80%" $left="10%">
+      <NodeBar>200 OK</NodeBar>
+      <SectionTitle>Let&apos;s work together</SectionTitle>
 
       <ContactWrapper>
         <ContactTagline>
@@ -29,15 +32,15 @@ export const Contact = () => {
 
           <PrimaryButton
             id="contact-email"
-            href="mailto:sachinelavarasan321@gmail.com"
+            href={`mailto:${profile.email}`}
           >
             <AiOutlineMail size="1.25rem" aria-hidden="true" />
-            Email Me
+            Email me
           </PrimaryButton>
 
           <OutlineButton
             id="contact-linkedin"
-            href="https://www.linkedin.com/in/elavarasan-murugesan"
+            href={profile.socials.linkedin}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -47,7 +50,7 @@ export const Contact = () => {
 
           <OutlineButton
             id="contact-github"
-            href="https://github.com/sachinelavarasan"
+            href={profile.socials.github}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -56,6 +59,7 @@ export const Contact = () => {
           </OutlineButton>
         </ContactButtons>
       </ContactWrapper>
+      </ContactNode>
     </Section>
   );
 };

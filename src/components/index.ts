@@ -1,5 +1,4 @@
 export * from "./Home";
-export * from "./About";
 export * from "./TechStack";
 export * from "./Projects";
 export * from "./Achievements";
@@ -9,3 +8,5 @@ export * from "./Contact";
 export * from "./Header";
 export * from "./Footer";
 export * from "./ExperienceTimeline";
+export * from "./ApiPlayground";
+export * from "./Blog";

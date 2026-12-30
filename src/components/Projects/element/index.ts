@@ -2,142 +2,114 @@
 
 import styled, { css } from "styled-components";
 import { alpha } from "../../../styles/colors";
-import { Theme } from "../../../types";
-import { cardStyle } from "../../../styles/GlobalComponents";
+import { ProjectCover, Theme } from "../../../types";
 
-/* ---------- Featured project ---------- */
-
-export const FeaturedCard = styled.article<{ theme: Theme }>`
-  ${cardStyle};
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  overflow: hidden;
-  margin-bottom: 32px;
-
-  @media ${({ theme }) => theme.breakpoints.lg} {
-    grid-template-columns: 1fr;
-  }
-`;
-
-export const FeaturedImage = styled.div<{ theme: Theme }>`
-  position: relative;
-  min-height: 360px;
-  background: ${({ theme }) => theme.colors.background1};
-
-  img {
-    object-fit: cover;
-  }
-
-  @media ${({ theme }) => theme.breakpoints.lg} {
-    min-height: 0;
-    aspect-ratio: 16 / 9;
-  }
-`;
-
-export const FeaturedContent = styled.div`
+export const ProjectCardContainer = styled.article<{ theme: Theme }>`
   display: flex;
   flex-direction: column;
-  padding: 32px;
-
-  @media ${({ theme }) => theme.breakpoints.sm} {
-    padding: 20px;
-  }
+  overflow: hidden;
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: var(--radius);
+  box-shadow: var(--lift);
+  background: ${({ theme }) => theme.colors.background1};
+  transition: border-color 0.5s ease;
 `;
 
 export const FeaturedLabel = styled.span<{ theme: Theme }>`
+  margin-bottom: 12px;
+  font-family: ${({ theme }) => theme.fonts.mono};
   font-size: 13px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: ${({ theme }) => theme.colors.accentText};
-  margin-bottom: 8px;
 `;
 
-export const FeaturedHeading = styled.h3<{ theme: Theme }>`
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.25;
-  margin: 0 0 12px;
-  color: ${({ theme }) => theme.colors.primary1};
+/* Framed screenshot rising out of the bottom edge, lit from below in the project's own colours */
+const COVER_WIDTH = {
+  phones: "min(84%, 360px)",
+  phone: "min(62%, 220px)",
+  browser: "min(96%, 660px)",
+  device: "min(98%, 660px)",
+  banner: "100%",
+};
 
-  @media ${({ theme }) => theme.breakpoints.sm} {
-    font-size: 22px;
-  }
-`;
-
-/* ---------- Grid of smaller projects ---------- */
-
-export const GridContainer = styled.div<{ theme: Theme }>`
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  width: 100%;
-
-  @media ${(props) => props.theme.breakpoints.lg} {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media ${(props) => props.theme.breakpoints.sm} {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-`;
-
-export const ProjectCardContainer = styled.article<{ theme: Theme }>`
-  ${cardStyle};
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-`;
-
-export const ImageWrapper = styled.div<{ theme: Theme }>`
+export const ImageWrapper = styled.div<{ $cover: ProjectCover }>`
   position: relative;
-  aspect-ratio: 16 / 10;
-  background: ${({ theme }) => theme.colors.background1};
+  isolation: isolate;
+  height: 320px;
+  overflow: hidden;
+  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
+  background: radial-gradient(
+      ellipse 75% 85% at 50% 108%,
+      ${({ $cover }) => alpha($cover.from, 78)},
+      ${({ $cover }) => alpha($cover.to, 42)} 48%,
+      transparent 100%
+    )
+    ${({ theme }) => theme.colors.background2};
 
   img {
-    object-fit: cover;
+    position: absolute;
+    top: 36px;
+    left: 50%;
+    width: ${({ $cover }) => COVER_WIDTH[$cover.kind]};
+    height: auto;
+    transform: translateX(-50%);
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  article:hover & img {
+    transform: translateX(-50%) translateY(-12px);
+  }
+  ${({ $cover }) =>
+    $cover.kind === "banner" &&
+    css`
+      && img {
+        top: 0;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 20%;
+      }
+      article:hover && img {
+        transform: translateX(-50%) scale(1.03);
+      }
+    `}
+
+  @media ${({ theme }) => theme.breakpoints.sm} {
+    height: 260px;
   }
 `;
 
 export const Badge = styled.span<{ theme: Theme }>`
   position: absolute;
-  top: 14px;
-  left: 14px;
+  top: 16px;
+  left: 16px;
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-
-  font-size: 13px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 999px;
-
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  font-family: ${({ theme }) => theme.fonts.mono};
+  font-size: 12.5px;
+  font-weight: 500;
   background: ${({ theme }) => theme.colors.accent1};
   color: ${({ theme }) => theme.colors.onAccent};
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-
-  @media ${({ theme }) => theme.breakpoints.sm} {
-    top: 10px;
-    left: 10px;
-    font-size: 12px;
-    padding: 5px 10px;
-  }
 `;
 
 export const CardContent = styled.div`
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 20px;
+  padding: 28px 28px 30px;
+
+  @media ${({ theme }) => theme.breakpoints.sm} {
+    padding: 22px var(--pad) 26px;
+  }
 `;
 
 export const Heading = styled.h3<{ theme: Theme }>`
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.3;
-  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin: 0 0 10px;
   color: ${({ theme }) => theme.colors.primary1};
 `;
 
@@ -167,8 +139,8 @@ export const ReadMore = styled.button<{ theme: Theme }>`
   border: none;
   background: none;
 
-  font-size: 14px;
-  font-weight: 600;
+  font-family: ${({ theme }) => theme.fonts.mono};
+  font-size: 13px;
   color: ${({ theme }) => theme.colors.accentText};
   cursor: pointer;
 
@@ -189,11 +161,10 @@ export const Tag = styled.li<{ theme: Theme }>`
   font-family: ${({ theme }) => theme.fonts.mono};
   font-size: 12px;
   font-weight: 500;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: ${({ theme }) => alpha(theme.colors.accent1, 8)};
-  border: 1px solid ${({ theme }) => alpha(theme.colors.accent1, 20)};
-  color: ${({ theme }) => theme.colors.primary1};
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  color: ${({ theme }) => theme.colors.text};
 `;
 
 export const Row = styled.div`

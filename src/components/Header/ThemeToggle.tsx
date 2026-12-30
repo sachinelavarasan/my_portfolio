@@ -1,51 +1,45 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { MouseEvent, useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 
 import { ToggleButton } from "./elements";
-
-type ThemeName = "light" | "dark";
-
-const STORAGE_KEY = "theme";
-
-const readTheme = (): ThemeName =>
-  document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-
-const applyTheme = (theme: ThemeName) => {
-  document.documentElement.setAttribute("data-theme", theme);
-};
+import {
+  THEME_EVENT,
+  ThemeName,
+  applyTheme,
+  hasSavedTheme,
+  playOverload,
+  readTheme,
+  toggleTheme,
+} from "../../lib/theme";
 
 // The initial theme is set before paint by the inline script in app/layout.tsx.
 export const ThemeToggle = () => {
   const [theme, setTheme] = useState<ThemeName | null>(null);
 
   useEffect(() => {
-    setTheme(readTheme());
+    const sync = () => setTheme(readTheme());
+    sync();
+    window.addEventListener(THEME_EVENT, sync);
 
     // Follow the system setting until the visitor picks a theme themselves.
     const media = window.matchMedia("(prefers-color-scheme: light)");
     const onSystemChange = (e: MediaQueryListEvent) => {
-      let saved: string | null = null;
-      try {
-        saved = localStorage.getItem(STORAGE_KEY);
-      } catch {}
-      if (saved) return;
-      const next: ThemeName = e.matches ? "light" : "dark";
-      applyTheme(next);
-      setTheme(next);
+      if (!hasSavedTheme()) applyTheme(e.matches ? "light" : "dark");
     };
     media.addEventListener("change", onSystemChange);
-    return () => media.removeEventListener("change", onSystemChange);
+    return () => {
+      window.removeEventListener(THEME_EVENT, sync);
+      media.removeEventListener("change", onSystemChange);
+    };
   }, []);
 
-  const toggle = () => {
-    const next: ThemeName = readTheme() === "light" ? "dark" : "light";
-    applyTheme(next);
-    setTheme(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, next);
-    } catch {}
+  const toggle = (e: MouseEvent<HTMLButtonElement>) => {
+    // Absorb into the centre of the button (also right for keyboard activation)
+    playOverload(e.currentTarget);
+    const box = e.currentTarget.getBoundingClientRect();
+    toggleTheme({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
   };
 
   const label = theme

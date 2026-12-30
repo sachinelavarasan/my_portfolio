@@ -1,14 +1,13 @@
 import { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 
 import "bootstrap/dist/css/bootstrap.css";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 
 import StyledComponentsRegistry from '../lib/registry'
 
-const heading = Space_Grotesk({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-heading" });
-const body = Inter({ subsets: ["latin"], variable: "--font-body" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 // Runs before first paint: use the saved theme, else the system setting (avoids a flash of the wrong theme).
 const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`
@@ -21,7 +20,7 @@ export const metadata: Metadata = {
         template: "%s | Elavarasan M",
     },
     description:
-        "Elavarasan M is a Senior Full Stack Developer specializing in Angular, React, TypeScript, Node.js, Nest js and cloud technologies. Explore projects, skills, certifications, and experience.",
+        "Elavarasan M is a Senior Full Stack Developer building APIs and web, mobile and desktop apps with Node.js, NestJS, TypeScript, React and React Native. Explore projects, skills, certifications, and experience.",
     keywords: [
         "Elavarasan M",
         "Elavarasan",
@@ -37,6 +36,8 @@ export const metadata: Metadata = {
         "Web Developer Portfolio",
         "Software Engineer Portfolio",
         "JavaScript Developer",
+        "React Native Developer",
+        "Electron Developer",
         "Docker Developer",
         "Developer Portfolio India",
     ],
@@ -52,9 +53,9 @@ export const metadata: Metadata = {
         },
     },
     icons: {
-        icon: "/myphoto.png",
-        shortcut: "/myphoto.png",
-        apple: "/myphoto.png",
+        icon: "/icon-192x192.png",
+        shortcut: "/favicon.ico",
+        apple: "/apple-touch-icon.png",
     },
     openGraph: {
         title: "Elavarasan M | Senior Full Stack Developer",
@@ -94,7 +95,7 @@ export default function RootLayout({
         <html
             lang="en"
             data-scroll-behavior="smooth"
-            className={`${heading.variable} ${body.variable} ${mono.variable}`}
+            className={`${sans.variable} ${mono.variable}`}
             suppressHydrationWarning
         >
             <head>

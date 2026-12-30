@@ -1,9 +1,46 @@
+export interface Profile {
+  name: string;
+  role: string;
+  // Hero headline: "start <what they build> end"
+  headline: { start: string; end: string };
+  tagline: string;
+  about: string;
+  // What they build: headline is the wording used in the hero, value is what they build it with
+  builds: { label: string; headline: string; value: string }[];
+  facts: { label: string; value: string }[];
+  email: string;
+  resume: string;
+  socials: { github: string; linkedin: string; devto: string };
+}
+
+export interface Highlight {
+  value: string;
+  label: string;
+  href?: string;
+}
+
+export interface NavItem {
+  id: string;
+  label: string;
+  inBar?: boolean; // also shown in the wide navbar
+}
+
+// A framed screenshot (transparent webp) shown on a gradient; "banner" fills the whole area
+export interface ProjectCover {
+  src: string;
+  width: number;
+  height: number;
+  kind: "phones" | "phone" | "browser" | "device" | "banner";
+  from: string;
+  to: string;
+}
+
 export interface Project {
   title: string;
   description: string;
-  image: string;
+  cover: ProjectCover;
   tags: string[];
-  source: string;
+  source?: string;
   id: number;
   type: string;
   live?: string;
@@ -87,6 +124,18 @@ export interface Certification {
   description?: string;
   link?: string;
 };
+
+// A blog post (content/blog/*.md)
+export interface Post {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  tags: string[];
+  draft: boolean;
+  minutes: number;
+}
+
 // Hidden study notes (src/app/notes/notes.json)
 export interface Note {
   slug: string;

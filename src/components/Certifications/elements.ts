@@ -1,75 +1,50 @@
 'use client';
 
 import styled from "styled-components";
-import { alpha } from "../../styles/colors";
-import { Theme } from "../../types";
-import { cardStyle } from "../../styles/GlobalComponents";
+import { cellGrid, linkCell } from "../../styles/GlobalComponents";
 
-export const CertificationsBlock = styled.section`
-  margin-top: 40px;
+export const CertificationsList = styled.div`
+  ${cellGrid};
 `;
 
-export const CertificationsHeading = styled.h3<{ theme: Theme }>`
-  font-size: 14px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: ${(p) => p.theme.colors.accentText};
-  margin: 0 0 14px;
-`;
-
-export const CertificationsGrid = styled.div<{ theme: Theme }>`
+export const CertificationRow = styled.a`
+  ${linkCell};
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  width: 100%;
+  grid-template-columns: minmax(0, 1fr) 220px 20px;
+  align-items: center;
+  gap: 4px 24px;
+  padding: 20px var(--pad);
 
-  @media ${(p) => p.theme.breakpoints.md} {
-    grid-template-columns: 1fr;
+  svg {
+    width: 20px;
+    height: 20px;
+    color: ${(p) => p.theme.colors.text};
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+  &:hover svg {
+    color: ${(p) => p.theme.colors.accentText};
+    transform: translate(3px, -3px);
+  }
+
+  @media ${(p) => p.theme.breakpoints.sm} {
+    grid-template-columns: minmax(0, 1fr) 20px;
+    padding: 16px var(--pad);
+
+    svg {
+      grid-area: 1 / 2 / span 2;
+    }
   }
 `;
 
-export const CertificationCard = styled.a<{ theme: Theme }>`
-  ${cardStyle};
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 18px;
-  color: inherit;
-
-  &:hover {
-    color: inherit;
-  }
-`;
-
-export const IconWrapper = styled.div<{ theme: Theme }>`
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: ${(p) => alpha(p.theme.colors.accent1, 10)};
-  border: 1px solid ${(p) => alpha(p.theme.colors.accent1, 20)};
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: ${(p) => p.theme.colors.accentText};
-  flex-shrink: 0;
-`;
-
-export const ContentArea = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-`;
-
-export const Title = styled.span<{ theme: Theme }>`
-  font-size: 15px;
-  font-weight: 600;
-  color: ${(p) => p.theme.colors.primary1};
+export const Title = styled.span`
+  font-size: 18px;
   line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: ${(p) => p.theme.colors.primary1};
 `;
 
-export const IssuerRow = styled.span<{ theme: Theme }>`
+export const Issuer = styled.span`
+  font-family: ${(p) => p.theme.fonts.mono};
   font-size: 13px;
-  color: ${(p) => p.theme.colors.textSubtle};
+  color: ${(p) => p.theme.colors.text};
 `;

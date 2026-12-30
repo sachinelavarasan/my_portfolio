@@ -4,11 +4,14 @@ import { useEffect, useState } from "react";
 import { AiFillGithub, AiFillStar } from "react-icons/ai";
 import { BiGitRepoForked } from "react-icons/bi";
 import {
+  Node,
+  NodeBar,
   Section,
-  SectionDivider,
   SectionTitle,
+  SubLabel,
 } from "../../styles/GlobalComponents";
 import {
+  CtaRow,
   GHCta,
   GraphWrapper,
   RepoCard,
@@ -18,7 +21,6 @@ import {
   RepoMetaItem,
   RepoName,
   ReposGrid,
-  SectionSubLabel,
   SkeletonCard,
 } from "./elements";
 import { ContributionGraph } from "./ContributionGraph";
@@ -68,68 +70,77 @@ export const GitHub = () => {
 
   return (
     <Section id="github">
-      <SectionDivider />
-      <SectionTitle $main>GitHub Activity</SectionTitle>
+      <Node data-node data-port="0.3" $width="86%">
+      <NodeBar>github.com/{GH_USER}</NodeBar>
+      <SectionTitle>GitHub Activity</SectionTitle>
 
       {!graphFailed && (
         <>
-          <SectionSubLabel>Contribution Graph</SectionSubLabel>
+          <SubLabel>Contributions</SubLabel>
           <GraphWrapper>
             <ContributionGraph user={GH_USER} onError={() => setGraphFailed(true)} />
           </GraphWrapper>
         </>
       )}
 
-      <SectionSubLabel>Top Repositories</SectionSubLabel>
-      <ReposGrid>
-        {loading
-          ? Array.from({ length: 6 }).map((_, i) => (
-              <SkeletonCard key={i} />
-            ))
-          : repos.map((repo) => (
-              <RepoCard
-                key={repo.id}
-                href={repo.html_url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <RepoName>{repo.name}</RepoName>
-                <RepoDescription>
-                  {repo.description ?? "No description provided."}
-                </RepoDescription>
-                <RepoMeta>
-                  {repo.language && (
-                    <RepoMetaItem>
-                      <RepoLanguageDot
-                        $color={
-                          LANG_COLORS[repo.language] ?? LANG_COLORS.default
-                        }
-                      />
-                      {repo.language}
-                    </RepoMetaItem>
-                  )}
-                  <RepoMetaItem>
-                    <AiFillStar size="0.85rem" aria-label="Stars" />
-                    {repo.stargazers_count}
-                  </RepoMetaItem>
-                  <RepoMetaItem>
-                    <BiGitRepoForked size="0.85rem" aria-label="Forks" />
-                    {repo.forks_count}
-                  </RepoMetaItem>
-                </RepoMeta>
-              </RepoCard>
-            ))}
-      </ReposGrid>
+      {/* hidden when GitHub returns nothing, e.g. its hourly limit for visitors is used up */}
+      {(loading || repos.length > 0) && (
+        <>
+          <SubLabel>Recently updated repositories</SubLabel>
+          <ReposGrid>
+            {loading
+              ? Array.from({ length: 6 }).map((_, i) => (
+                  <SkeletonCard key={i} />
+                ))
+              : repos.map((repo) => (
+                  <RepoCard
+                    key={repo.id}
+                    href={repo.html_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <RepoName>{repo.name}</RepoName>
+                    <RepoDescription>
+                      {repo.description ?? "No description provided."}
+                    </RepoDescription>
+                    <RepoMeta>
+                      {repo.language && (
+                        <RepoMetaItem>
+                          <RepoLanguageDot
+                            $color={
+                              LANG_COLORS[repo.language] ?? LANG_COLORS.default
+                            }
+                          />
+                          {repo.language}
+                        </RepoMetaItem>
+                      )}
+                      <RepoMetaItem>
+                        <AiFillStar size="0.85rem" aria-label="Stars" />
+                        {repo.stargazers_count}
+                      </RepoMetaItem>
+                      <RepoMetaItem>
+                        <BiGitRepoForked size="0.85rem" aria-label="Forks" />
+                        {repo.forks_count}
+                      </RepoMetaItem>
+                    </RepoMeta>
+                  </RepoCard>
+                ))}
+          </ReposGrid>
+        </>
+      )}
 
-      <GHCta
+      <CtaRow>
+        <GHCta
         id="github-profile-cta"
         href={`https://github.com/${GH_USER}`}
         target="_blank"
         rel="noopener noreferrer"
       >
         <AiFillGithub size="1.35rem" aria-hidden="true" />
-        View Full GitHub Profile
+        View full GitHub profile
       </GHCta>
+      </CtaRow>
+      </Node>
     </Section>
   );
 };

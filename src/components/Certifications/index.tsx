@@ -1,44 +1,41 @@
-import { TbCertificate } from "react-icons/tb";
+import { FiArrowUpRight } from "react-icons/fi";
+
 import { certifications } from "../../constants/constants";
-import {
-  CertificationCard,
-  CertificationsBlock,
-  CertificationsGrid,
-  CertificationsHeading,
-  ContentArea,
-  IconWrapper,
-  IssuerRow,
-  Title,
-} from "./elements";
+import { Node, NodeBar } from "../../styles/GlobalComponents";
+import { CertificationsList, CertificationRow, Issuer, Title } from "./elements";
 
 // Rendered at the end of the Achievements section as a compact list.
 export const Certifications = () => {
   return (
-    <CertificationsBlock id="certifications" aria-labelledby="certifications-heading">
-      <CertificationsHeading id="certifications-heading">Certifications</CertificationsHeading>
+    <Node
+      as="section"
+      id="certifications"
+      aria-labelledby="certifications-heading"
+      data-node
+      data-port="0.4"
+      $width="66%"
+      style={{ marginTop: "calc(var(--wire-gap) * 0.6)" }}
+    >
+      <NodeBar as="h3" id="certifications-heading">Certifications</NodeBar>
 
-      <CertificationsGrid>
+      <CertificationsList>
         {certifications.map((cert) => (
-          <CertificationCard
+          <CertificationRow
             key={cert.id}
             href={cert.link}
             target="_blank"
             rel="noopener noreferrer"
             title={cert.description}
           >
-            <IconWrapper aria-hidden="true">
-              <TbCertificate size={20} />
-            </IconWrapper>
-            <ContentArea>
-              <Title>{cert.title}</Title>
-              <IssuerRow>
-                {cert.issuer}
-                {cert.date && ` · ${cert.date}`}
-              </IssuerRow>
-            </ContentArea>
-          </CertificationCard>
+            <Title>{cert.title}</Title>
+            <Issuer>
+              {cert.issuer}
+              {cert.date && `, ${cert.date}`}
+            </Issuer>
+            <FiArrowUpRight aria-hidden="true" />
+          </CertificationRow>
         ))}
-      </CertificationsGrid>
-    </CertificationsBlock>
+      </CertificationsList>
+    </Node>
   );
 };

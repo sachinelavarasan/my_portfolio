@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Command, Menu, X } from "lucide-react";
 
 import {
   Actions,
@@ -9,32 +9,29 @@ import {
   Inner,
   Logo,
   LogoMark,
-  LogoSuffix,
+  LogoPath,
+  LogoRoot,
+  NavEntry,
   NavList,
   NavLink,
   MenuButton,
+  PaletteButton,
+  Progress,
 } from "./elements";
 import { ThemeToggle } from "./ThemeToggle";
-
-const NAV_ITEMS = [
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "github", label: "GitHub" },
-  { id: "tech", label: "Tech Stack" },
-  { id: "achievements", label: "Achievements" },
-  { id: "contact", label: "Contact" },
-];
+import { navItems } from "../../constants/constants";
+import { openPalette } from "../CommandPalette/events";
 
 // A section becomes "current" once its top scrolls past this line (just below the sticky header).
 // A fixed distance works on every screen height, unlike a percentage of the viewport.
 const ACTIVE_LINE_PX = 160;
 
-export const Header = () => {
+export const Header = ({ hasBlog }: { hasBlog: boolean }) => {
 
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
   // Set when a nav link is clicked: keep that link highlighted until the visitor scrolls themselves.
   const clickedIdRef = useRef<string | null>(null);
 
@@ -47,9 +44,14 @@ export const Header = () => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen]);
 
-  // Show the header divider once the page has scrolled.
+  // Shadow once the page has scrolled, and the progress line.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      const room = document.documentElement.scrollHeight - window.innerHeight;
+      const done = room > 0 ? Math.min(window.scrollY / room, 1) : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${done})`;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -58,7 +60,7 @@ export const Header = () => {
   // Highlight the link for the section you're reading: the last one whose top has
   // passed ACTIVE_LINE_PX. Short sections like About work on any screen size.
   useEffect(() => {
-    const sections = NAV_ITEMS
+    const sections = navItems
       .map((item) => document.getElementById(item.id))
       .filter((el): el is HTMLElement => !!el);
 
@@ -122,29 +124,43 @@ export const Header = () => {
         >
           <LogoMark className="mark" aria-hidden="true">EM</LogoMark>
           <span aria-hidden="true">
-            Elavarasan<LogoSuffix>.dev</LogoSuffix>
+            <LogoRoot>~/</LogoRoot>elavarasan
+            {activeId && <LogoPath key={activeId}>/{activeId}</LogoPath>}
           </span>
         </Logo>
 
         <NavList id="primary-navigation" $open={isOpen}>
-          {NAV_ITEMS.map((item) => {
+          {navItems.filter((item) => hasBlog || item.id !== "blog").map((item) => {
             const active = activeId === item.id;
             return (
-              <li key={item.id}>
+              <NavEntry key={item.id} $inBar={item.inBar}>
                 <NavLink
                   href={`#${item.id}`}
                   $active={active}
+                  $filled={item.id === "contact"}
                   aria-current={active ? "location" : undefined}
                   onClick={() => onNavClick(item.id)}
                 >
                   {item.label}
                 </NavLink>
-              </li>
+              </NavEntry>
             );
           })}
         </NavList>
 
         <Actions>
+          <PaletteButton
+            type="button"
+            onClick={() => {
+              setIsOpen(false);
+              openPalette();
+            }}
+            aria-label="Open command palette"
+            aria-haspopup="dialog"
+            title="Command palette (⌘K or Ctrl+K)"
+          >
+            <Command size={18} aria-hidden="true" />
+          </PaletteButton>
           <ThemeToggle />
           <MenuButton
             type="button"
@@ -158,6 +174,7 @@ export const Header = () => {
         </Actions>
 
       </Inner>
+      <Progress ref={progressRef} aria-hidden="true" />
     </Container>
   );
 };

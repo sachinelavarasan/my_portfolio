@@ -1,57 +1,28 @@
 'use client';
 
 import styled from "styled-components";
-import { Theme } from "../../../types";
-import { cardStyle } from "../../../styles/GlobalComponents";
-
-export const TechStackContainer = styled.div<{ theme: Theme }>`
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 32px 40px;
-
-  @media ${(props) => props.theme.breakpoints.md} {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-`;
-
-export const Group = styled.div`
-  display: flex;
-  flex-direction: column;
-`;
-
-export const CategoryTitle = styled.h3<{ theme: Theme }>`
-  margin: 0 0 14px;
-  font-size: 14px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: ${(props) => props.theme.colors.accentText};
-`;
 
 export const SkillGrid = styled.ul`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 20px 16px;
   margin: 0;
-  padding: 0;
+  padding: 28px var(--pad) 30px;
 
-  @media (max-width: 400px) {
-    grid-template-columns: repeat(2, 1fr);
+  @media ${(props) => props.theme.breakpoints.sm} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 `;
 
-export const SkillCardContainer = styled.li<{ theme: Theme }>`
-  ${cardStyle};
+export const SkillCardContainer = styled.li`
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
+  gap: 12px;
   min-width: 0;
 
   img {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     object-fit: contain;
     flex-shrink: 0;
   }
@@ -63,12 +34,11 @@ export const SkillCardContainer = styled.li<{ theme: Theme }>`
   :root[data-theme="light"] & img.tone-light {
     filter: invert(1);
   }
-
 `;
 
-export const SkillName = styled.span<{ theme: Theme }>`
-  font-size: 15px;
-  font-weight: 500;
+export const SkillName = styled.span`
+  font-size: 17px;
   line-height: 1.25;
+  letter-spacing: -0.015em;
   color: ${(props) => props.theme.colors.primary1};
 `;
