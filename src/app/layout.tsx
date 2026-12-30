@@ -1,10 +1,12 @@
 import { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
-import "bootstrap/dist/css/bootstrap.css";
-import "@fortawesome/fontawesome-svg-core/styles.css";
+// Only Bootstrap's base styles; none of its components are used
+import "bootstrap/dist/css/bootstrap-reboot.css";
 
+import { Analytics } from "../components/Analytics";
 import StyledComponentsRegistry from '../lib/registry'
+import { SITE_URL } from "../lib/site";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
@@ -14,14 +16,18 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!==
 
 
 export const metadata: Metadata = {
-    metadataBase: new URL("https://elavarasandev.netlify.app"),
+    metadataBase: new URL(SITE_URL),
     title: {
-        default: "Elavarasan M | Senior Full Stack Developer",
-        template: "%s | Elavarasan M",
+        default: "Elavarasan Murugesan | Senior Full Stack Developer",
+        template: "%s | Elavarasan Murugesan",
     },
     description:
-        "Elavarasan M is a Senior Full Stack Developer building APIs and web, mobile and desktop apps with Node.js, NestJS, TypeScript, React and React Native. Explore projects, skills, certifications, and experience.",
+        "Elavarasan Murugesan is a Senior Full Stack Developer building APIs and web, mobile and desktop apps with Node.js, NestJS, TypeScript, React and React Native. Explore projects, skills, certifications, and experience.",
+    ...(process.env.GOOGLE_SITE_VERIFICATION && {
+        verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+    }),
     keywords: [
+        "Elavarasan Murugesan",
         "Elavarasan M",
         "Elavarasan",
         "Senior Full Stack Developer",
@@ -41,9 +47,9 @@ export const metadata: Metadata = {
         "Docker Developer",
         "Developer Portfolio India",
     ],
-    authors: [{ name: "Elavarasan M", url: "https://elavarasandev.netlify.app" }],
-    creator: "Elavarasan M",
-    publisher: "Elavarasan M",
+    authors: [{ name: "Elavarasan Murugesan", url: SITE_URL }],
+    creator: "Elavarasan Murugesan",
+    publisher: "Elavarasan Murugesan",
     robots: {
         index: true,
         follow: true,
@@ -58,10 +64,10 @@ export const metadata: Metadata = {
         apple: "/apple-touch-icon.png",
     },
     openGraph: {
-        title: "Elavarasan M | Senior Full Stack Developer",
+        title: "Elavarasan Murugesan | Senior Full Stack Developer",
         description:
-            "Explore the portfolio of Elavarasan M, a Senior Full Stack Developer skilled in Angular, React, TypeScript, Node.js, Nest.js, Docker, and modern web technologies.",
-        url: "https://elavarasandev.netlify.app",
+            "Explore the portfolio of Elavarasan Murugesan, a Senior Full Stack Developer skilled in Angular, React, TypeScript, Node.js, Nest.js, Docker, and modern web technologies.",
+        url: SITE_URL,
         siteName: "Elavarasan Portfolio",
         locale: "en_US",
         type: "website",
@@ -70,13 +76,13 @@ export const metadata: Metadata = {
                 url: "/og-image.png",
                 width: 1200,
                 height: 630,
-                alt: "Elavarasan M – Senior Full Stack Developer. Building secure, scalable APIs and SaaS platforms",
+                alt: "Elavarasan Murugesan – Senior Full Stack Developer. Building secure, scalable APIs and SaaS platforms",
             },
         ],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Elavarasan M | Senior Full Stack Developer",
+        title: "Elavarasan Murugesan | Senior Full Stack Developer",
         description:
             "Senior Full Stack Developer building secure, scalable APIs and SaaS platforms with NestJS, Node.js, React, and React Native.",
         images: ["/og-image.png"],
@@ -104,6 +110,7 @@ export default function RootLayout({
             {/* browser extensions (e.g. ColorZilla) add attributes to <body> before React loads */}
             <body suppressHydrationWarning>
                 <StyledComponentsRegistry>{children}</StyledComponentsRegistry>
+                <Analytics />
             </body>
         </html>
     )

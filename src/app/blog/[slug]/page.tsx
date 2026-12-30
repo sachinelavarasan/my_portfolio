@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 
 import { PostBody, PostHeader, PostMeta } from "../../../components/Blog/elements";
 import { Main, PageTitle } from "../../../components/Notes/elements";
+import { JsonLd } from "../../../components/JsonLd";
 import { formatDate, getPost, getPosts } from "../../../lib/blog";
+import { person, SITE_URL } from "../../../lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -40,6 +42,18 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound();
   return (
     <Main>
+      <JsonLd
+        data={{
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.description,
+          datePublished: post.date,
+          keywords: post.tags.join(", "),
+          image: `${SITE_URL}/og-image.png`,
+          url: `${SITE_URL}/blog/${post.slug}`,
+          author: person,
+        }}
+      />
       <PostHeader>
         <Link href="/blog" className="back">All posts</Link>
         <PageTitle>{post.title}</PageTitle>

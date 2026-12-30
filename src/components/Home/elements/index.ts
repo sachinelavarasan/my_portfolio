@@ -367,7 +367,12 @@ export const Frame = styled.div`
     object-fit: cover;
     transform: scale(1.46);
     filter: grayscale(1) contrast(1.06);
-    transition: filter 0.5s ease, object-position 0.6s ease;
+    transition: filter 0.5s ease, object-position 0.6s ease, transform 0.6s ease;
+  }
+  /* the head sits left of the middle of the photo: centre it, and zoom out to fit the hair */
+  &[data-surface="Mobile"] img {
+    object-position: 36% 50%;
+    transform: scale(1.32);
   }
   /* wide frames cut the photo top and bottom: keep the whole head */
   &[data-surface="Web"] img,

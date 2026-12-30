@@ -47,16 +47,16 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Create a production build            |
 | `npm run start` | Serve the production build locally   |
 
-### Contact email (optional)
+### Analytics and search (optional)
 
-`POST /api/v1/contact` sends messages through [Resend](https://resend.com/). Copy `.env.example` to `.env.local`, and set the same variables in Netlify. Without them the endpoint returns `503` and nothing is sent.
+Set these in Netlify and redeploy. Without them, nothing is loaded.
 
-| Variable           | What it is                                  |
-| ------------------ | ------------------------------------------- |
-| `RESEND_API_KEY`   | API key from the Resend dashboard           |
-| `CONTACT_TO_EMAIL` | Address that receives the messages          |
+| Variable                   | What it is                                                     |
+| -------------------------- | -------------------------------------------------------------- |
+| `NEXT_PUBLIC_GA_ID`        | Google Analytics 4 measurement ID (`G-…`)                      |
+| `GOOGLE_SITE_VERIFICATION` | Code from Search Console's "HTML tag" verification method      |
 
-Messages are sent from Resend's test address, which only delivers to the address the Resend account was created with. To send elsewhere, verify a domain in Resend and change `from` in [`contact/route.ts`](src/app/api/v1/contact/route.ts).
+`/sitemap.xml` and `/robots.txt` are generated, and new blog posts are added to the sitemap by themselves. The site address is in [`src/lib/site.ts`](src/lib/site.ts).
 
 ## API
 
@@ -69,7 +69,6 @@ Routes live in [`src/app/api/v1/`](src/app/api/v1) and read from `constants.ts`.
 | `GET /api/v1/projects`         | All projects; filter with `?tag=nestjs`   |
 | `GET /api/v1/projects/:id`     | One project, or `404`                     |
 | `GET /api/v1/skills`           | Tech stack by category                    |
-| `POST /api/v1/contact`         | Emails `{ name, email, message }`         |
 
 ## Editing the content
 

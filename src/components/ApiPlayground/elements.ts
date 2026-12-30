@@ -73,11 +73,11 @@ export const EndpointButton = styled.button`
   }
 `;
 
-export const Method = styled.span<{ $method: "GET" | "POST" }>`
+export const Method = styled.span<{ $mail?: boolean }>`
   font-family: ${({ theme }) => theme.fonts.mono};
   font-size: 12px;
   font-weight: 500;
-  color: ${({ $method }) => ($method === "GET" ? "var(--ok)" : "var(--warn)")};
+  color: ${({ $mail }) => ($mail ? "var(--warn)" : "var(--ok)")};
 `;
 
 export const Workspace = styled.form`
@@ -155,64 +155,6 @@ export const SendButton = styled(ToolButton)`
   @media ${({ theme }) => theme.breakpoints.sm} {
     flex: 1;
   }
-`;
-
-export const ContactFields = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 16px;
-
-  .wide {
-    grid-column: 1 / -1;
-  }
-
-  @media ${({ theme }) => theme.breakpoints.sm} {
-    grid-template-columns: minmax(0, 1fr);
-  }
-`;
-
-export const Field = styled.label`
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: 500;
-  color: ${({ theme }) => theme.colors.primary1};
-
-  input,
-  textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: var(--radius-sm);
-    font-family: ${({ theme }) => theme.fonts.main};
-    font-size: 16px; /* smaller makes iOS zoom in on focus */
-    font-weight: 400;
-    color: ${({ theme }) => theme.colors.primary1};
-    background: ${({ theme }) => theme.colors.background2};
-    border: 1px solid ${({ theme }) => alpha(theme.colors.accentText, 50)};
-    resize: vertical;
-  }
-  input:focus-visible,
-  textarea:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.colors.accentText};
-    outline-offset: 1px;
-  }
-`;
-
-export const Honeypot = styled.div`
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-`;
-
-export const FormNote = styled.p`
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: 13px;
-  color: ${({ theme }) => theme.colors.text};
 `;
 
 export const ResponseMeta = styled.div`

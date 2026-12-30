@@ -83,6 +83,19 @@ const GlobalStyles = createGlobalStyle`
     scroll-margin-top: 92px;
   }
 
+  /* For screen readers only */
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
   ::selection {
     background: ${props => props.theme.colors.accent1};
     color: ${props => props.theme.colors.onAccent};
