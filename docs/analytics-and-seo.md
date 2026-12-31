@@ -34,9 +34,9 @@ It goes into Tag Manager in the next step, never into the site's code; both woul
 
 Create a **Web** container, put its `GTM-` ID in `GOOGLE_TAG_MANAGER_ID`, and deploy. Then, in the container:
 
-Steps 1, 3 and 4 can be done in one go. In `tag-manager-click-tracking.json` from this folder, replace `G-XXXXXXXXXX`
-with your Measurement ID and `GTM-XXXXXXX` with your container ID. Then Admin → **Import Container**, choose that file,
-the existing workspace, and **Merge** (never Overwrite, which removes the Google tag). Step 2 is still done by hand.
+Steps 1, 3 and 4 can be done in one go: Admin → **Import Container**, choose `tag-manager-click-tracking.json` from this
+folder (both IDs are already filled in), the existing workspace, and **Merge** (never Overwrite, which removes the
+Google tag). Step 2 is still done by hand.
 
 1. **Variables** (Data Layer Variable, version 2): `page_type`, `button_location`, `link_type`, `project_name`,
    `certificate_name`.

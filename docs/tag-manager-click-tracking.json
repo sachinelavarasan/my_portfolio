@@ -11,7 +11,7 @@
       "accountId": "0",
       "containerId": "0",
       "name": "elavarasandev.netlify.app",
-      "publicId": "GTM-XXXXXXX",
+      "publicId": "GTM-KKXXJSNG",
       "usageContext": [
         "WEB"
       ],
@@ -119,7 +119,7 @@
           {
             "type": "TEMPLATE",
             "key": "measurementIdOverride",
-            "value": "G-XXXXXXXXXX"
+            "value": "G-BNCZ9123QK"
           }
         ],
         "fingerprint": "0",
