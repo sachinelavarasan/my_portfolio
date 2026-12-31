@@ -19,7 +19,7 @@ Personal portfolio of **Elavarasan Murugesan**, Senior Full Stack Developer buil
 - **Navbar that tracks your position** — highlights the section you're reading
 - **Responsive** — tested at phone (375px), tablet and desktop widths
 - **Accessible** — keyboard focus styles, skip link, descriptive alt text, WCAG AA colour contrast in both themes, reduced-motion support
-- **SEO ready** — Open Graph and Twitter card image, metadata and web manifest
+- **SEO ready** — Open Graph and Twitter card image, structured data, sitemap and web manifest
 
 ## Tech stack
 
@@ -47,16 +47,16 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Create a production build            |
 | `npm run start` | Serve the production build locally   |
 
-### Analytics and search (optional)
+### Analytics and search
 
-Set these in Netlify and redeploy. Without them, nothing is loaded.
+Two codes in [`src/lib/site.ts`](src/lib/site.ts); each stays off while empty. The steps for Google Search Console, Tag Manager and Analytics are in [docs/analytics-and-seo.md](docs/analytics-and-seo.md).
 
-| Variable                   | What it is                                                     |
+| Code                       | What it is                                                     |
 | -------------------------- | -------------------------------------------------------------- |
-| `NEXT_PUBLIC_GA_ID`        | Google Analytics 4 measurement ID (`G-…`)                      |
+| `GOOGLE_TAG_MANAGER_ID`    | Tag Manager container (`GTM-…`); Google Analytics goes inside it |
 | `GOOGLE_SITE_VERIFICATION` | Code from Search Console's "HTML tag" verification method      |
 
-`/sitemap.xml` and `/robots.txt` are generated, and new blog posts are added to the sitemap by themselves. The site address is in [`src/lib/site.ts`](src/lib/site.ts).
+`/sitemap.xml` and `/robots.txt` are generated, and new blog posts are added to the sitemap by themselves. The site address is in the same file.
 
 ## API
 

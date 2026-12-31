@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
 // Only Bootstrap's base styles; none of its components are used
@@ -6,7 +6,8 @@ import "bootstrap/dist/css/bootstrap-reboot.css";
 
 import { Analytics } from "../components/Analytics";
 import StyledComponentsRegistry from '../lib/registry'
-import { SITE_URL } from "../lib/site";
+import { GOOGLE_SITE_VERIFICATION, SITE_URL } from "../lib/site";
+import { palettes } from "../styles/colors";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
@@ -23,9 +24,7 @@ export const metadata: Metadata = {
     },
     description:
         "Elavarasan Murugesan is a Senior Full Stack Developer building APIs and web, mobile and desktop apps with Node.js, NestJS, TypeScript, React and React Native. Explore projects, skills, certifications, and experience.",
-    ...(process.env.GOOGLE_SITE_VERIFICATION && {
-        verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
-    }),
+    verification: { google: GOOGLE_SITE_VERIFICATION || undefined },
     keywords: [
         "Elavarasan Murugesan",
         "Elavarasan M",
@@ -53,9 +52,12 @@ export const metadata: Metadata = {
     robots: {
         index: true,
         follow: true,
+        // lets search results show large pictures and full-length snippets
         googleBot: {
             index: true,
             follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
         },
     },
     icons: {
@@ -89,6 +91,13 @@ export const metadata: Metadata = {
     },
 
     category: "technology",
+}
+
+export const viewport: Viewport = {
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: palettes.light["--page"] },
+        { media: "(prefers-color-scheme: dark)", color: palettes.dark["--page"] },
+    ],
 }
 
 

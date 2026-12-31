@@ -3,6 +3,7 @@
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
 
 import { toggleTheme } from "../../lib/theme";
+import { trackLink } from "../../lib/track";
 import { runCommand } from "./commands";
 import { Prompt, Screen, ScreenLine, TerminalForm } from "./elements";
 
@@ -44,6 +45,7 @@ export const Terminal = ({ onExit }: { onExit: () => void }) => {
     if (effect?.type === "exit") onExit();
     if (effect?.type === "theme") toggleTheme();
     if (effect?.type === "open") {
+      trackLink(effect.url, "terminal");
       if (effect.url.startsWith("mailto:")) window.location.href = effect.url;
       else window.open(effect.url, "_blank", "noopener,noreferrer");
     }

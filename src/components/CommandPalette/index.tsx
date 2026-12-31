@@ -16,6 +16,7 @@ import {
 
 import { navItems, profile } from "../../constants/constants";
 import { toggleTheme } from "../../lib/theme";
+import { track, trackLink } from "../../lib/track";
 import { PaletteMode, onOpenPalette } from "./events";
 import { Terminal } from "./Terminal";
 import { CloseButton, Dialog, Empty, Hint, Option, Options, SearchRow } from "./elements";
@@ -30,6 +31,7 @@ interface Action {
 }
 
 const openTab = (url: string) => {
+  trackLink(url, "command_palette");
   window.open(url, "_blank", "noopener,noreferrer");
 };
 
@@ -139,6 +141,7 @@ export const CommandPalette = ({ hasBlog }: { hasBlog: boolean }) => {
       Icon: Copy,
       run: async () => {
         try {
+          track("click_email", { button_location: "command_palette", link_type: "copy" });
           await navigator.clipboard.writeText(profile.email);
           setNotice("Email address copied.");
         } catch {
@@ -153,7 +156,9 @@ export const CommandPalette = ({ hasBlog }: { hasBlog: boolean }) => {
       group: "Action",
       Icon: AtSign,
       run: () => {
-        window.location.href = `mailto:${profile.email}`;
+        const url = `mailto:${profile.email}`;
+        trackLink(url, "command_palette");
+        window.location.href = url;
       },
     },
     ...[
